@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Martin Tušl, PhD — Psychologist and Researcher</title>
+  <title>Martin Tušl, PhD — Work Psychologist and Researcher</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -71,6 +71,7 @@
     section.visible { display: block; }
 
     .hero { margin-bottom: 3rem; }
+    #work .hero { margin-bottom: 1.5rem; }
     .hero h1 { font-size: 28px; font-weight: 500; color: var(--color-text-primary); letter-spacing: -0.02em; margin-bottom: 0.3rem; }
     .hero .role { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
     .hero-head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
@@ -136,6 +137,7 @@
     .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; margin-bottom: 1rem; }
     .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 2rem; }
     .theme { padding-top: 1.1rem; border-top: 1px solid var(--color-text-primary); }
+    .steps .theme { border-top: none; padding-top: 0; }
     .theme h3 { font-size: 17px; font-weight: 500; color: var(--color-text-primary); letter-spacing: -0.01em; margin-bottom: 0.6rem; }
     .theme p { font-size: 14px; line-height: 1.7; color: var(--color-text-secondary); }
     .audience-card { padding-top: 1.1rem; border-top: 1px solid var(--color-text-primary); display: flex; flex-direction: column; }
@@ -221,25 +223,12 @@
         <img class="portrait" src="portrait.jpg" alt="Portrait of Martin Tušl" width="160" height="160">
         <div>
           <h1>Martin Tušl, PhD</h1>
-          <p class="role">Psychologist and Researcher</p>
+          <p class="role">Work Psychologist and Researcher</p>
         </div>
-        <p class="tagline">“Making work healthy and fulfilling.”</p>
       </div>
-      <p>Work fills more than a third of our waking hours, so it has a strong impact on our health and well&#8209;being, for better or worse. I support people and organizations in creating work that is fulfilling, healthy, and sustainable. <a class="inline-link" onclick="show('publications', document.querySelector('.nav-links a:nth-child(3)'))">My approach</a> to working with clients is grounded in scientific evidence from Work and Organizational Psychology, including my own research. I believe that good research should translate into real change, for individuals and for the organizations they work in.</p>
+      <p>Work fills more than a third of our waking hours, so it has a strong impact on our health and well&#8209;being, for better or worse. I support people in creating work that is fulfilling, healthy, and sustainable. <a class="inline-link" onclick="show('publications', document.querySelector('.nav-links a:nth-child(3)'))">My approach</a> to working with clients is grounded in scientific evidence from Work and Organizational Psychology, including my own research. I believe that good research should translate into real change in people’s lives.</p>
       <p>I grew up in the Czech Republic and obtained my Master’s in Clinical and Health Psychology at Charles University in Prague. After my studies, I spent two years at the University of Bologna in Italy, where I became more involved in research in Work and Organizational Psychology. In 2020, I moved to Switzerland, where I completed my PhD in Occupational Health Psychology at the University of Zurich and now work as a postdoctoral researcher. Having lived and worked abroad myself, I understand how challenging it can be to settle into a new country.</p>
       <p>Outside of work, I like being active and spend a lot of time cycling mountain passes, rock climbing, and skiing. I also enjoy learning languages, which is why I can work in English, French, Italian, and German, as well as in Czech, my mother tongue.</p>
-    </div>
-
-    <h2 class="section-heading">Who I work with</h2>
-    <div class="audience-grid">
-      <div class="audience-card">
-        <h3>Individuals</h3>
-        <p>People seeking more motivation, fulfillment, and balance in their work, or looking for support in reaching goals and making work-related decisions.</p>
-      </div>
-      <div class="audience-card">
-        <h3>Organizations &amp; teams</h3>
-        <p>Companies looking to build healthier, more engaged workplaces through evidence-based approaches to job design.</p>
-      </div>
     </div>
 
     <h2 class="section-heading">How I can support you</h2>
@@ -260,22 +249,20 @@
   <section id="work">
     <div class="hero">
       <h1>Work with me</h1>
-      <p class="role">Evidence-based support for individuals and organizations</p>
-      <p>Whether you are an individual looking for support in your professional life, or an organization seeking to improve well-being at work, I offer a thoughtful, evidence-based approach tailored to your needs. I work in English, French, Italian, German, and Czech.</p>
+      <p class="role">Evidence-based support for you and your work</p>
     </div>
 
-    <h2 class="section-heading">For individuals</h2>
-    <p class="work-text">I offer online sessions to support people who are looking for more motivation, fulfillment, and balance in their work, or who would like support in reaching goals and making work-related decisions. Together we explore your strengths, interests, and needs, look at what gives you energy and what drains it, and find practical steps to shape your work in a way that lets you use and develop your skills and talents. I work in a short-term, solution-focused way.</p>
-    <p class="work-text">In our sessions, I offer a safe and confidential space where you can speak openly without being judged. I am genuinely interested in your experience, and I am honest and straightforward with you in return. You know your life best. My role is to listen, ask questions, and bring in what research tells us about healthy and fulfilling work, so that together we can find what works for you.</p>
+    <p class="work-text">I offer evidence-based online sessions to support people who are looking for more motivation, fulfillment, and balance in their work, or who would like support in reaching goals and making work-related decisions. Together we explore your strengths, interests, and needs, look at what gives you energy and what drains it, and find practical steps to shape your work in a way that lets you use and develop your skills and talents. I work in a short-term, solution-focused way.</p>
+    <p class="work-text">Our sessions are confidential, and you can speak openly. My role is to listen, ask questions, and bring in what research tells us about healthy and fulfilling work, so that together we can find what works for you. Working together follows three steps:</p>
 
-    <div class="theme-grid" style="margin-bottom:2rem;">
+    <div class="theme-grid steps" style="margin-bottom:2rem;">
       <div class="theme">
         <h3>1. Free introductory session</h3>
         <p>We meet online to talk about what you are looking for and how I can support you. You can also ask any questions you have about how I work.</p>
       </div>
       <div class="theme">
         <h3>2. Finding your focus</h3>
-        <p>Before our first session, you complete a short questionnaire that helps me understand your situation and track your progress. We then clarify what you would like to focus on.</p>
+        <p>Before our first session, you complete a short questionnaire that helps me understand your situation and track your progress. During the session, we then clarify what you would like to focus on.</p>
       </div>
       <div class="theme">
         <h3>3. Regular sessions</h3>
@@ -289,9 +276,6 @@
       <div class="price-row"><span class="price-name">Individual session</span><span class="price-time">50 min</span><span class="price-cost">CHF 150</span></div>
     </div>
 
-
-    <h2 class="section-heading">For organizations</h2>
-    <p class="work-text">I support teams and organizations in promoting healthy workplaces using evidence-based methods for job design and employee well-being. Healthy and motivated employees are the foundation of a productive and sustainable organization. I offer psychological assessments and tailored needs analyses based on a participatory approach, to understand what energizes your employees and what strains them. I worked on organizational interventions in the EU-funded project <a class="inline-link" href="https://h-work.eu/" target="_blank" rel="noopener">H-WORK</a>, where I gained experience in psychological assessment and in running workshops with employees. Interested in working together? <a class="inline-link" onclick="show('contact', document.querySelector('.nav-links a:last-child'))">Get in touch</a> and we can talk about how I may support you.</p>
 
     <h2 class="section-heading">Frequently asked questions</h2>
     <details class="research faq">
@@ -453,7 +437,7 @@
   <section id="contact">
     <div class="hero">
       <h1>Contact</h1>
-      <p>Whether you're an individual curious about working together or an organization looking for support, feel free to reach out. The first 30-minute introductory session is free. We can talk about what you are looking for and how I can support you. I look forward to hearing from you!</p>
+      <p>If you are curious about working together, feel free to reach out. The first 30-minute introductory session is free. We can talk about what you are looking for and how I can support you. I look forward to hearing from you!</p>
     </div>
     <form class="contact-form" id="contact-form">
       <input type="hidden" name="access_key" value="897704e4-3a08-4505-baf1-c3fd6e3ab605">
