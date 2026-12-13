@@ -10,13 +10,13 @@
     :root {
       --color-text-primary: #1a1a1a;
       --color-text-secondary: #555;
-      --color-text-tertiary: #999;
+      --color-text-tertiary: #767676;
       --color-background-primary: #fff;
       --color-background-secondary: #f7f7f7;
       --color-border-tertiary: #e8e8e8;
       --color-border-secondary: #ddd;
       --color-band: #f5f0e8;
-      --color-accent: #8a6a45;
+      --color-accent: #2f6266;
       --font-sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
       --border-radius-md: 6px;
       --border-radius-lg: 10px;
@@ -33,6 +33,9 @@
     .site { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
 
     nav {
+      width: min(860px, calc(100% + (100vw - 100%) / 2 - 2rem));
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,6 +59,9 @@
     }
     .nav-links a:hover { color: var(--color-text-primary); }
     .nav-links a.active { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+    @media (max-width: 1079px) {
+      nav { flex-direction: column; align-items: flex-start; gap: 0.9rem; width: auto; margin-left: 0; transform: none; }
+    }
     @media (max-width: 600px) {
       nav { flex-direction: column; align-items: flex-start; gap: 0.9rem; padding: 1.25rem 0; margin-bottom: 2rem; }
       .nav-links { gap: 0.5rem 1.1rem; }
@@ -69,16 +75,22 @@
     .hero .role { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
     .hero-head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
     .hero-head .role { margin-bottom: 0; }
+    .hero .tagline { font-size: 15px; font-style: italic; line-height: 1.5; color: var(--color-text-secondary); margin-left: auto; align-self: flex-start; text-align: right; white-space: nowrap; }
     .portrait { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: center 30%; flex-shrink: 0; border: 0.5px solid var(--color-border-tertiary); }
+    @media (max-width: 820px) {
+      .hero .tagline { white-space: normal; max-width: 180px; }
+    }
     @media (max-width: 520px) {
       .hero-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
       .portrait { width: 136px; height: 136px; }
+      .hero .tagline { margin-left: 0; text-align: left; white-space: normal; }
     }
     .hero p { font-size: 15px; line-height: 1.8; color: var(--color-text-secondary); }
     .hero p + p { margin-top: 1rem; }
-    .inline-link { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-border-secondary); text-underline-offset: 3px; cursor: pointer; }
+    .inline-link { white-space: nowrap; color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-border-secondary); text-underline-offset: 3px; cursor: pointer; }
     .inline-link:hover { text-decoration-color: var(--color-text-primary); }
 
+    .section-heading { font-size: 21px; font-weight: 500; color: var(--color-text-primary); letter-spacing: -0.01em; margin-top: 3.5rem; margin-bottom: 1.25rem; }
     .section-label {
       font-size: 11px;
       font-weight: 500;
@@ -110,6 +122,16 @@
     .research[open] summary::after { content: "−"; }
     .research summary:hover { opacity: 0.7; }
     .research[open] { padding-bottom: 1.5rem; }
+    .faq:first-of-type { margin-top: 0; }
+    .faq summary.section-label { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; }
+    .faq .work-text { margin-bottom: 0; }
+
+    .situation-list { list-style: none; border-top: 1px solid var(--color-text-primary); }
+    .situation-list li { font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); padding: 0.85rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+
+    .about-cta { margin-top: 2.5rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .about-cta .audience-link { margin-top: 0; font-size: 15px; }
+    .nav-btn { font-size: 13px; padding: 8px 16px; white-space: nowrap; }
 
     .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; margin-bottom: 1rem; }
     .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 2rem; }
@@ -184,11 +206,12 @@
     <span class="nav-name">Martin Tušl, PhD</span>
     <div class="nav-links">
       <a class="active" onclick="show('about', this)">About me</a>
+      <a onclick="show('work', this)">Work with me</a>
       <a onclick="show('publications', this)">My approach</a>
       <a onclick="show('cv', this)">My background</a>
-      <a onclick="show('work', this)">Work with me</a>
       <a onclick="show('contact', this)">Contact</a>
     </div>
+    <a class="btn nav-btn" onclick="show('contact', document.querySelector('.nav-links a:last-child'))">Request a free session</a>
   </nav>
 
   <!-- ABOUT -->
@@ -200,33 +223,36 @@
           <h1>Martin Tušl, PhD</h1>
           <p class="role">Psychologist and Researcher</p>
         </div>
+        <p class="tagline">“Making work healthy and fulfilling.”</p>
       </div>
-      <p>Work takes up a large part of our lives and it can either support or undermine our well-being. I help individuals and organizations to identify and understand what can make their work fulfilling, healthy, and sustainable. <a class="inline-link" onclick="show('publications', document.querySelector('.nav-links a:nth-child(2)'))">My approach</a> is grounded in scientific evidence from work and organizational psychology, including my own research. I believe that good research should translate into real change, for individuals and for the organizations they work in.</p>
-      <p>I grew up in the Czech Republic and obtained my Master’s in Clinical and Health Psychology at Charles University in Prague. After my studies, I spent almost two years working in research at the University of Bologna in Italy. In 2020, I moved to Switzerland, where I completed my PhD in Occupational Health Psychology at the University of Zurich and now work as a postdoctoral researcher. My experience of living and working abroad has helped me understand how challenging it can sometimes be to live and work in a new country.</p>
+      <p>Work fills more than a third of our waking hours, so it has a strong impact on our health and well&#8209;being, for better or worse. I support people and organizations in creating work that is fulfilling, healthy, and sustainable. <a class="inline-link" onclick="show('publications', document.querySelector('.nav-links a:nth-child(3)'))">My approach</a> to working with clients is grounded in scientific evidence from Work and Organizational Psychology, including my own research. I believe that good research should translate into real change, for individuals and for the organizations they work in.</p>
+      <p>I grew up in the Czech Republic and obtained my Master’s in Clinical and Health Psychology at Charles University in Prague. After my studies, I spent two years at the University of Bologna in Italy, where I became more involved in research in Work and Organizational Psychology. In 2020, I moved to Switzerland, where I completed my PhD in Occupational Health Psychology at the University of Zurich and now work as a postdoctoral researcher. Having lived and worked abroad myself, I understand how challenging it can be to settle into a new country.</p>
       <p>Outside of work, I like being active and spend a lot of time cycling mountain passes, rock climbing, and skiing. I also enjoy learning languages, which is why I can work in English, French, Italian, and German, as well as in Czech, my mother tongue.</p>
     </div>
 
-    <div class="section-label">Who I work with</div>
+    <h2 class="section-heading">Who I work with</h2>
     <div class="audience-grid">
       <div class="audience-card">
         <h3>Individuals</h3>
-        <p>People seeking more motivation, fulfillment, and balance in their work, or navigating transitions, stress, and difficult work and life situations.</p>
-        <a class="audience-link" onclick="show('work', document.querySelector('.nav-links a:nth-child(4)'))">How I can help <span>&rarr;</span></a>
+        <p>People seeking more motivation, fulfillment, and balance in their work, or looking for support in reaching goals and making work-related decisions.</p>
       </div>
       <div class="audience-card">
         <h3>Organizations &amp; teams</h3>
         <p>Companies looking to build healthier, more engaged workplaces through evidence-based approaches to job design.</p>
-        <a class="audience-link" onclick="show('work', document.querySelector('.nav-links a:nth-child(4)'))">How I can help <span>&rarr;</span></a>
       </div>
     </div>
 
-    <div class="section-label">Topics I work with</div>
-    <div class="topic-pills topic-list">
-      <span class="pill">Motivation and meaning</span>
-      <span class="pill">Stress and pressure</span>
-      <span class="pill">Work-life balance</span>
-      <span class="pill">Career and life transitions</span>
-      <span class="pill">Job design</span>
+    <h2 class="section-heading">How I can support you</h2>
+    <ul class="situation-list">
+      <li>You want to make your work more fulfilling.</li>
+      <li>You have a goal in mind and would like support in reaching it.</li>
+      <li>You want to find more joy, energy, or balance in your work.</li>
+      <li>You want to better understand your strengths and needs, and shape your work around them.</li>
+      <li>You are facing a decision, such as a career step, a new role, or a move to a new country.</li>
+      <li>You are going through a demanding period and want a safe space to think things through.</li>
+    </ul>
+    <div class="about-cta">
+      <a class="audience-link" onclick="show('work', document.querySelector('.nav-links a:nth-child(2)'))">Learn more about working with me <span>&rarr;</span></a>
     </div>
   </section>
 
@@ -235,36 +261,63 @@
     <div class="hero">
       <h1>Work with me</h1>
       <p class="role">Evidence-based support for individuals and organizations</p>
-      <p>Whether you are an individual looking for support in your professional life, or an organization seeking to improve well-being at work, I offer a thoughtful, evidence-based approach tailored to your needs. I work in English, German, French, Italian, and Czech.</p>
+      <p>Whether you are an individual looking for support in your professional life, or an organization seeking to improve well-being at work, I offer a thoughtful, evidence-based approach tailored to your needs. I work in English, French, Italian, German, and Czech.</p>
     </div>
 
-    <div class="section-label">For individuals</div>
-    <p class="work-text">I offer online sessions to support people who are looking for more motivation, fulfillment, and balance in their work, or who are going through transitions, stress, or difficult work and life situations. Together we look at what gives you energy and what drains it, and find practical steps to shape your work and life in a way that suits you. I work in a short-term, solution-focused way.</p>
+    <h2 class="section-heading">For individuals</h2>
+    <p class="work-text">I offer online sessions to support people who are looking for more motivation, fulfillment, and balance in their work, or who would like support in reaching goals and making work-related decisions. Together we explore your strengths, interests, and needs, look at what gives you energy and what drains it, and find practical steps to shape your work in a way that lets you use and develop your skills and talents. I work in a short-term, solution-focused way.</p>
+    <p class="work-text">In our sessions, I offer a safe and confidential space where you can speak openly without being judged. I am genuinely interested in your experience, and I am honest and straightforward with you in return. You know your life best. My role is to listen, ask questions, and bring in what research tells us about healthy and fulfilling work, so that together we can find what works for you.</p>
 
     <div class="theme-grid" style="margin-bottom:2rem;">
       <div class="theme">
-        <h3>1. Free introductory call</h3>
-        <p>We meet online for 30 minutes to get to know each other, talk about what brings you, and see whether working together is a good fit.</p>
+        <h3>1. Free introductory session</h3>
+        <p>We meet online to talk about what you are looking for and how I can support you. You can also ask any questions you have about how I work.</p>
       </div>
       <div class="theme">
         <h3>2. Finding your focus</h3>
-        <p>In our first session, we explore what is on your mind and what you would like to get out of our time together. This can be a concrete goal, or simply space to talk things through.</p>
+        <p>Before our first session, you complete a short questionnaire that helps me understand your situation and track your progress. We then clarify what you would like to focus on.</p>
       </div>
       <div class="theme">
         <h3>3. Regular sessions</h3>
-        <p>In the following sessions, we talk about what is going on in your work and life and how you feel about it. Where helpful, we find practical steps you can try out in your everyday life.</p>
+        <p>In the following sessions, we work on what matters to you, drawing on evidence-based methods. We develop practical steps to try out between sessions and review how they work for you.</p>
       </div>
     </div>
 
+    <div class="section-label">Fees</div>
     <div class="price-list">
-      <div class="price-row"><span class="price-name"><a class="inline-link" onclick="show('contact', document.querySelector('.nav-links a:last-child'))">Introductory call</a></span><span class="price-time">30 min</span><span class="price-cost">Free</span></div>
+      <div class="price-row"><span class="price-name"><a class="inline-link" onclick="show('contact', document.querySelector('.nav-links a:last-child'))">Introductory session</a></span><span class="price-time">30 min</span><span class="price-cost">Free</span></div>
       <div class="price-row"><span class="price-name">Individual session</span><span class="price-time">50 min</span><span class="price-cost">CHF 150</span></div>
     </div>
 
 
-    <div class="section-label" style="margin-top:4rem;">For organizations</div>
-    <p class="work-text">I support teams and organizations in promoting healthy workplaces using evidence-based methods for job design and employee well-being. Healthy and motivated employees are the foundation of a productive and sustainable organization. I offer psychological assessments and tailored needs analyses based on a participatory approach, to understand what energizes your employees and what strains them. I gained practical experience with organizational interventions in the EU-funded project <a class="inline-link" href="https://h-work.eu/" target="_blank" rel="noopener">H-WORK</a>, where I conducted psychological assessments and ran workshops with employees.</p>
-    <p class="work-text" style="margin-top:2rem;">Interested in working together? <a class="inline-link" onclick="show('contact', document.querySelector('.nav-links a:last-child'))">Get in touch</a> and we can talk about how I may support you.</p>
+    <h2 class="section-heading">For organizations</h2>
+    <p class="work-text">I support teams and organizations in promoting healthy workplaces using evidence-based methods for job design and employee well-being. Healthy and motivated employees are the foundation of a productive and sustainable organization. I offer psychological assessments and tailored needs analyses based on a participatory approach, to understand what energizes your employees and what strains them. I worked on organizational interventions in the EU-funded project <a class="inline-link" href="https://h-work.eu/" target="_blank" rel="noopener">H-WORK</a>, where I gained experience in psychological assessment and in running workshops with employees. Interested in working together? <a class="inline-link" onclick="show('contact', document.querySelector('.nav-links a:last-child'))">Get in touch</a> and we can talk about how I may support you.</p>
+
+    <h2 class="section-heading">Frequently asked questions</h2>
+    <details class="research faq">
+      <summary class="section-label">Is what I share confidential?</summary>
+      <p class="work-text">Yes. As a psychologist, I am bound by professional confidentiality. Nothing you share with me is passed on without your written consent. The only exceptions are rare situations where the law requires it, for example when there is a serious risk to your own or someone else’s safety.</p>
+    </details>
+    <details class="research faq">
+      <summary class="section-label">How many sessions will I need?</summary>
+      <p class="work-text">There is no fixed number. I work in a short-term, solution-focused way, and many people find that a few sessions are enough to gain clarity and try out first changes. We regularly check together how things are going and whether to continue.</p>
+    </details>
+    <details class="research faq">
+      <summary class="section-label">Which languages do you work in?</summary>
+      <p class="work-text">I work in English, French, Italian, German, and Czech.</p>
+    </details>
+    <details class="research faq">
+      <summary class="section-label">Do we meet online or in person?</summary>
+      <p class="work-text">Sessions take place online by video, so you can join from wherever you are.</p>
+    </details>
+    <details class="research faq">
+      <summary class="section-label">Can my employer pay for the sessions?</summary>
+      <p class="work-text">Yes. If your employer supports your sessions, I can send the invoice to them directly. What we talk about stays between us, and your employer only receives the invoice.</p>
+    </details>
+    <details class="research faq">
+      <summary class="section-label">Are the sessions covered by health insurance?</summary>
+      <p class="work-text">Sessions are not covered by basic or supplementary health insurance. Some employers support coaching or professional development, so it may be worth asking yours.</p>
+    </details>
 
   </section>
 
@@ -272,10 +325,10 @@
   <section id="publications">
     <div class="hero">
       <h1>My approach</h1>
-      <p>As a researcher, I study what makes work healthy and fulfilling, and the approaches I use with clients are grounded in that evidence. Below you can find the key concepts I work with and the research behind them, including my own.</p>
+      <p>As a researcher, I study what makes work healthy and fulfilling, and what I learn shapes how I work with clients. Below you can find the key ideas behind my work and the research they come from, including my own.</p>
     </div>
 
-    <div class="section-label">Key concepts</div>
+    <h2 class="section-heading">Key concepts</h2>
     <div class="theme-grid">
       <div class="theme">
         <h3>Salutogenesis</h3>
@@ -368,7 +421,7 @@
     <div class="section-label">Research stays</div>
     <div class="timeline-item">
       <span class="timeline-year">2018–2026</span>
-      <div class="timeline-content"><h3>International research stays</h3><p>Curtin University (Australia), University of Neuchâtel (Switzerland), NTNU (Norway), University of Groningen (Netherlands), University of Bologna (Italy)</p></div>
+      <div class="timeline-content"><h3>International research stays</h3><p>Curtin University (Australia), NTNU (Norway), University of Groningen (Netherlands), University of Bologna (Italy)</p></div>
     </div>
 
     <div class="section-label">Certificates and memberships</div>
@@ -386,20 +439,20 @@
   <section id="contact">
     <div class="hero">
       <h1>Contact</h1>
-      <p>Whether you're an individual curious about working together or an organization looking for support, feel free to reach out. The first 30-minute call is free, a chance to get to know each other and see whether we're a good fit. I look forward to hearing from you!</p>
+      <p>Whether you're an individual curious about working together or an organization looking for support, feel free to reach out. The first 30-minute introductory session is free. We can talk about what you are looking for and how I can support you. I look forward to hearing from you!</p>
     </div>
     <form class="contact-form" id="contact-form">
       <input type="hidden" name="access_key" value="897704e4-3a08-4505-baf1-c3fd6e3ab605">
-      <input type="hidden" name="subject" value="Request for a free introductory call">
+      <input type="hidden" name="subject" value="Request for a free introductory session">
       <input type="hidden" name="from_name" value="Website contact form">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
       <label>Name<input type="text" name="name" required autocomplete="name"></label>
       <label>Email<input type="email" name="email" required autocomplete="email"></label>
       <label><span>Message <span class="optional">(optional)</span></span><textarea name="message" rows="4" placeholder="A few words about what brings you"></textarea></label>
-      <button class="btn" type="submit">Request a free introductory call</button>
+      <button class="btn" type="submit">Request a free introductory session</button>
       <p class="form-status" id="form-status" role="status"></p>
     </form>
-    <p class="contact-note">Based in Zurich, Switzerland · Sessions available online</p>
+    <p class="contact-note">Based in Zurich, Switzerland · Sessions available online in English, French, Italian, German, and Czech</p>
   </section>
 
   <footer class="site-footer">
